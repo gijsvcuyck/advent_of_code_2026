@@ -29,13 +29,19 @@
 --WHERE SUBSTR(l.line, c.x, 1) = '#';
 --COMMIT;
 
-begin
-    utils.parse_map(
-    '#..#
+BEGIN
+    utils.parse_map('#..#
     .##.
     .##.
-    #..#',
-    'trees','#');
+    #..#', 'trees', '#');
 END;
 /
-SELECT x, y FROM trees ORDER BY y, x;
+
+SELECT
+    x,
+    y
+FROM
+    trees
+ORDER BY
+    y,
+    x;
