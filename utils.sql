@@ -1,0 +1,12 @@
+CREATE OR REPLACE PACKAGE utils IS
+    PROCEDURE print(text VARCHAR2);
+END utils;
+/
+
+CREATE OR REPLACE PACKAGE BODY utils IS
+    PROCEDURE print(text VARCHAR2) IS
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(text);
+    END print;
+END utils;
+/
