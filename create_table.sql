@@ -1,0 +1,4 @@
+CREATE TABLE day4_ordered (
+    line_no NUMBER GENERATED ALWAYS AS IDENTITY,
+    barcode VARCHAR2(4000)
+);
