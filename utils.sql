@@ -1,4 +1,4 @@
-CREATE OR REPLACE PACKAGE utils IS
+CREATE OR REPLACE PACKAGE utils AUTHID CURRENT_USER IS
     PROCEDURE print (
         text VARCHAR2
     );
@@ -8,6 +8,9 @@ CREATE OR REPLACE PACKAGE utils IS
         table_name  VARCHAR2,
         active_char CHARACTER
     );
+    
+    newline constant character := chr(10);
+    quote constant character := chr(39);
 
 END utils;
 /
@@ -43,13 +46,14 @@ CREATE OR REPLACE PACKAGE BODY utils IS
                           || l_table
                           || '_coords_pk PRIMARY KEY (x, y)
         );';
-        EXECUTE IMMEDIATE 'truncate table' || l_table;
+        EXECUTE IMMEDIATE 'truncate table ' || l_table;
         l_insert := 'INSERT INTO '
                     || l_table
                     || ' (x, y) VALUES (:1, :2)';
         FOR i IN 1..length(map_data) LOOP
             l_char := substr(map_data, i, 1);
-            IF l_char = '\n' THEN
+--            utils.print(quote || l_char || quote || '(' || ascii(l_char) ||')');
+            IF l_char = newline THEN
                 l_y := l_y + 1;
                 l_x := 0;
             ELSE
@@ -59,7 +63,6 @@ CREATE OR REPLACE PACKAGE BODY utils IS
                         USING l_x, l_y;
                 END IF;
             END IF;
-
         END LOOP;
 
         COMMIT;
